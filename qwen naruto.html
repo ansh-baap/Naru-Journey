@@ -1,0 +1,2049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naruto - The Ninja Way</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Noto+Sans+JP:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #FF6B35;
+    --dark-orange: #E85D26;
+    --deep-red: #8B0000;
+    --naruto-orange: #F97316;
+    --dark-bg: #0A0A0F;
+    --card-bg: #12121A;
+    --card-hover: #1A1A25;
+    --text-primary: #F5F5F5;
+    --text-secondary: #A0A0B0;
+    --accent-blue: #3B82F6;
+    --accent-purple: #8B5CF6;
+    --akatsuki-red: #DC2626;
+    --konoha-green: #22C55E;
+    --gold: #F59E0B;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--orange) var(--dark-bg);
+  }
+
+  body {
+    font-family: 'Rajdhani', sans-serif;
+    background: var(--dark-bg);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: var(--dark-bg); }
+  ::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 4px; }
+
+  /* ===== NAVBAR ===== */
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    padding: 0 2rem;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(10, 10, 15, 0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 107, 53, 0.15);
+    transition: all 0.3s ease;
+  }
+
+  .navbar.scrolled {
+    background: rgba(10, 10, 15, 0.95);
+    box-shadow: 0 4px 30px rgba(255, 107, 53, 0.1);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: var(--orange);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  .nav-logo svg { width: 36px; height: 36px; }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    position: relative;
+    padding: 0.25rem 0;
+    transition: color 0.3s ease;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--orange);
+    transition: width 0.3s ease;
+  }
+
+  .nav-links a:hover { color: var(--orange); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    z-index: 1001;
+  }
+
+  .hamburger span {
+    width: 28px;
+    height: 2px;
+    background: var(--orange);
+    transition: all 0.3s ease;
+  }
+
+  .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+  .hamburger.active span:nth-child(2) { opacity: 0; }
+  .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: url('https://image.qwenlm.ai/public_source/2ae740ae-707d-4dcc-ae13-e79d097035d9/1a36dd13d-0719-4d48-935b-2b9ba1b615d2.png') center/cover no-repeat;
+    transform: scale(1.1);
+    animation: heroZoom 20s ease-in-out infinite alternate;
+  }
+
+  @keyframes heroZoom {
+    0% { transform: scale(1.1) translateY(0); }
+    100% { transform: scale(1.15) translateY(-20px); }
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(10, 10, 15, 0.3) 0%,
+      rgba(10, 10, 15, 0.5) 50%,
+      rgba(10, 10, 15, 0.95) 100%
+    );
+  }
+
+  .hero-particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: var(--orange);
+    border-radius: 50%;
+    opacity: 0;
+    animation: floatUp 6s ease-in infinite;
+  }
+
+  @keyframes floatUp {
+    0% { opacity: 0; transform: translateY(100vh) scale(0); }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-10vh) scale(1); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem;
+    max-width: 900px;
+  }
+
+  .hero-japanese {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 900;
+    color: var(--orange);
+    text-shadow: 0 0 40px rgba(249, 115, 22, 0.5);
+    margin-bottom: 0.5rem;
+    opacity: 0;
+    animation: fadeInUp 1s ease 0.3s forwards;
+  }
+
+  .hero-title {
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 700;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, var(--orange), #FFB347, var(--orange));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeInUp 1s ease 0.5s forwards;
+    line-height: 1;
+  }
+
+  .hero-subtitle {
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    color: var(--text-secondary);
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeInUp 1s ease 0.7s forwards;
+  }
+
+  .hero-desc {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.8;
+    opacity: 0;
+    animation: fadeInUp 1s ease 0.9s forwards;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeInUp 1s ease 1.1s forwards;
+  }
+
+  .btn {
+    padding: 0.85rem 2.5rem;
+    border: none;
+    border-radius: 4px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--orange), var(--dark-orange));
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(249, 115, 22, 0.4);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(249, 115, 22, 0.6);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--orange);
+    border: 2px solid var(--orange);
+  }
+
+  .btn-outline:hover {
+    background: var(--orange);
+    color: #fff;
+    transform: translateY(-3px);
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    animation: bounce 2s ease infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(10px); }
+  }
+
+  /* ===== SECTION STYLES ===== */
+  section {
+    padding: 6rem 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .section-tag {
+    font-size: 0.85rem;
+    color: var(--orange);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .section-line {
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--orange), transparent);
+    margin: 0 auto 1.5rem;
+  }
+
+  .section-desc {
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 1.05rem;
+    line-height: 1.8;
+  }
+
+  /* ===== ABOUT / STORY ===== */
+  .story-section {
+    position: relative;
+  }
+
+  .story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .story-image {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+
+  .story-image img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+
+  .story-image:hover img { transform: scale(1.05); }
+
+  .story-image::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(255, 107, 53, 0.3);
+    border-radius: 12px;
+    pointer-events: none;
+  }
+
+  .story-text h3 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--orange);
+  }
+
+  .story-text p {
+    color: var(--text-secondary);
+    line-height: 1.9;
+    margin-bottom: 1.5rem;
+    font-size: 1.05rem;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .stat-item {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    background: var(--card-bg);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 107, 53, 0.1);
+    transition: all 0.3s ease;
+  }
+
+  .stat-item:hover {
+    border-color: var(--orange);
+    transform: translateY(-5px);
+  }
+
+  .stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--orange);
+  }
+
+  .stat-label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* ===== CHARACTERS ===== */
+  .characters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+
+  .character-card {
+    position: relative;
+    background: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 107, 53, 0.1);
+    transition: all 0.4s ease;
+    cursor: pointer;
+  }
+
+  .character-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--orange);
+    box-shadow: 0 20px 40px rgba(249, 115, 22, 0.15);
+  }
+
+  .character-img {
+    position: relative;
+    height: 350px;
+    overflow: hidden;
+  }
+
+  .character-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .character-card:hover .character-img img { transform: scale(1.1); }
+
+  .character-img::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60%;
+    background: linear-gradient(transparent, var(--card-bg));
+  }
+
+  .character-rank {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    z-index: 2;
+  }
+
+  .rank-genin { background: var(--konoha-green); color: #fff; }
+  .rank-chunin { background: var(--accent-blue); color: #fff; }
+  .rank-jonin { background: var(--accent-purple); color: #fff; }
+  .rank-hokage { background: var(--gold); color: #000; }
+
+  .character-info {
+    padding: 1.5rem;
+    position: relative;
+    margin-top: -2rem;
+    z-index: 2;
+  }
+
+  .character-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+
+  .character-name-jp {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.9rem;
+    color: var(--orange);
+    margin-bottom: 0.75rem;
+  }
+
+  .character-desc {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+
+  .character-abilities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .ability-tag {
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: rgba(255, 107, 53, 0.15);
+    color: var(--orange);
+    border: 1px solid rgba(255, 107, 53, 0.3);
+  }
+
+  /* ===== JUTSU SECTION ===== */
+  .jutsu-section {
+    background: linear-gradient(180deg, var(--dark-bg), #0F0F18, var(--dark-bg));
+  }
+
+  .jutsu-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .jutsu-tab {
+    padding: 0.6rem 1.5rem;
+    border: 1px solid rgba(255, 107, 53, 0.3);
+    border-radius: 30px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .jutsu-tab.active, .jutsu-tab:hover {
+    background: var(--orange);
+    color: #fff;
+    border-color: var(--orange);
+  }
+
+  .jutsu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .jutsu-card {
+    background: var(--card-bg);
+    border-radius: 10px;
+    padding: 2rem;
+    border: 1px solid rgba(255, 107, 53, 0.08);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .jutsu-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--orange);
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
+  }
+
+  .jutsu-card:hover::before { transform: scaleY(1); }
+
+  .jutsu-card:hover {
+    background: var(--card-hover);
+    transform: translateX(5px);
+  }
+
+  .jutsu-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .jutsu-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+
+  .jutsu-name-jp {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.85rem;
+    color: var(--orange);
+    margin-bottom: 0.75rem;
+  }
+
+  .jutsu-desc {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+
+  .jutsu-stats {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .jutsu-stat {
+    flex: 1;
+  }
+
+  .jutsu-stat-label {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.3rem;
+  }
+
+  .jutsu-stat-bar {
+    height: 4px;
+    background: rgba(255, 107, 53, 0.15);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .jutsu-stat-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--orange), var(--gold));
+    border-radius: 2px;
+    transition: width 1s ease;
+  }
+
+  /* ===== AKATSUKI ===== */
+  .akatsuki-section {
+    position: relative;
+  }
+
+  .akatsuki-banner {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 3rem;
+    box-shadow: 0 20px 60px rgba(220, 38, 38, 0.2);
+  }
+
+  .akatsuki-banner img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .akatsuki-banner-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(139, 0, 0, 0.7), rgba(10, 10, 15, 0.9));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .akatsuki-banner-overlay h2 {
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 700;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+
+  .akatsuki-banner-overlay .jp-text {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 1.5rem;
+    color: var(--akatsuki-red);
+    margin-bottom: 1rem;
+  }
+
+  .akatsuki-banner-overlay p {
+    color: rgba(255,255,255,0.7);
+    max-width: 500px;
+    line-height: 1.8;
+  }
+
+  .akatsuki-members {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .akatsuki-member {
+    background: var(--card-bg);
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+    border: 1px solid rgba(220, 38, 38, 0.1);
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .akatsuki-member:hover {
+    border-color: var(--akatsuki-red);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(220, 38, 38, 0.15);
+  }
+
+  .member-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin: 0 auto 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    background: linear-gradient(135deg, var(--akatsuki-red), #991B1B);
+    box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3);
+  }
+
+  .member-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+
+  .member-codename {
+    font-size: 0.8rem;
+    color: var(--akatsuki-red);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .member-desc {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* ===== VILLAGES ===== */
+  .villages-section {
+    background: linear-gradient(180deg, var(--dark-bg), #0D0D15, var(--dark-bg));
+  }
+
+  .villages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .village-card {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    height: 300px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+  }
+
+  .village-card:hover { transform: translateY(-8px); }
+
+  .village-card-bg {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.5s ease;
+  }
+
+  .village-card:hover .village-card-bg { transform: scale(1.1); }
+
+  .village-konoha { background: linear-gradient(135deg, #1B5E20, #2E7D32); }
+  .village-suna { background: linear-gradient(135deg, #E65100, #F57C00); }
+  .village-kiri { background: linear-gradient(135deg, #0D47A1, #1565C0); }
+  .village-kumo { background: linear-gradient(135deg, #4A148C, #6A1B9A); }
+  .village-iwa { background: linear-gradient(135deg, #4E342E, #6D4C41); }
+
+  .village-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 30%, rgba(0,0,0,0.85));
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+  }
+
+  .village-card:hover .village-card-overlay {
+    background: linear-gradient(transparent 10%, rgba(0,0,0,0.9));
+  }
+
+  .village-symbol {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .village-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+
+  .village-name-jp {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.9rem;
+    color: var(--orange);
+    margin-bottom: 0.5rem;
+  }
+
+  .village-info {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+  }
+
+  .village-card:hover .village-info {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== TIMELINE ===== */
+  .timeline {
+    position: relative;
+    padding: 2rem 0;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--orange), transparent);
+    transform: translateX(-50%);
+  }
+
+  .timeline-item {
+    position: relative;
+    width: 50%;
+    padding: 1.5rem 3rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s ease;
+  }
+
+  .timeline-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .timeline-item:nth-child(odd) { left: 0; text-align: right; }
+  .timeline-item:nth-child(even) { left: 50%; }
+
+  .timeline-dot {
+    position: absolute;
+    top: 2rem;
+    width: 16px;
+    height: 16px;
+    background: var(--orange);
+    border-radius: 50%;
+    border: 3px solid var(--dark-bg);
+    z-index: 2;
+  }
+
+  .timeline-item:nth-child(odd) .timeline-dot { right: -8px; }
+  .timeline-item:nth-child(even) .timeline-dot { left: -8px; }
+
+  .timeline-content {
+    background: var(--card-bg);
+    border-radius: 10px;
+    padding: 1.5rem;
+    border: 1px solid rgba(255, 107, 53, 0.1);
+    transition: all 0.3s ease;
+  }
+
+  .timeline-content:hover {
+    border-color: var(--orange);
+    box-shadow: 0 10px 30px rgba(249, 115, 22, 0.1);
+  }
+
+  .timeline-year {
+    font-size: 0.85rem;
+    color: var(--orange);
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-desc {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+
+  /* ===== QUOTE SECTION ===== */
+  .quote-section {
+    text-align: center;
+    padding: 8rem 2rem;
+    position: relative;
+  }
+
+  .quote-section::before {
+    content: '"';
+    position: absolute;
+    top: 3rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 15rem;
+    color: rgba(255, 107, 53, 0.05);
+    font-family: serif;
+    line-height: 1;
+  }
+
+  .quote-text {
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    font-weight: 300;
+    line-height: 1.6;
+    max-width: 800px;
+    margin: 0 auto 1.5rem;
+    font-style: italic;
+  }
+
+  .quote-author {
+    font-size: 1.1rem;
+    color: var(--orange);
+    font-weight: 600;
+    letter-spacing: 2px;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--card-bg);
+    border-top: 1px solid rgba(255, 107, 53, 0.1);
+    padding: 4rem 2rem 2rem;
+  }
+
+  .footer-grid {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+
+  .footer-brand h3 {
+    font-size: 1.5rem;
+    color: var(--orange);
+    margin-bottom: 1rem;
+    letter-spacing: 2px;
+  }
+
+  .footer-brand p {
+    color: var(--text-secondary);
+    line-height: 1.8;
+    font-size: 0.95rem;
+  }
+
+  .footer-col h4 {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+    color: var(--text-primary);
+  }
+
+  .footer-col ul {
+    list-style: none;
+  }
+
+  .footer-col ul li {
+    margin-bottom: 0.75rem;
+  }
+
+  .footer-col ul li a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+  }
+
+  .footer-col ul li a:hover { color: var(--orange); }
+
+  .footer-bottom {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 107, 53, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-bottom p {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .social-link {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 107, 53, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-size: 1.1rem;
+  }
+
+  .social-link:hover {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: #fff;
+    transform: translateY(-3px);
+  }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(10px);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .modal {
+    background: var(--card-bg);
+    border-radius: 16px;
+    max-width: 600px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    border: 1px solid rgba(255, 107, 53, 0.2);
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+  }
+
+  .modal-overlay.active .modal { transform: scale(1); }
+
+  .modal-header {
+    padding: 2rem 2rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .modal-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 107, 53, 0.3);
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+  }
+
+  .modal-close:hover {
+    background: var(--orange);
+    color: #fff;
+    border-color: var(--orange);
+  }
+
+  .modal-body { padding: 0 2rem 2rem; }
+
+  .modal-body h2 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    color: var(--orange);
+  }
+
+  .modal-body .jp-name {
+    font-family: 'Noto Sans JP', sans-serif;
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+  }
+
+  .modal-body p {
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 1rem;
+  }
+
+  .modal-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .modal-stat {
+    padding: 1rem;
+    background: rgba(255, 107, 53, 0.05);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 107, 53, 0.1);
+  }
+
+  .modal-stat-label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.3rem;
+  }
+
+  .modal-stat-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--orange);
+  }
+
+  /* ===== BACK TO TOP ===== */
+  .back-to-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--orange);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(249, 115, 22, 0.4);
+  }
+
+  .back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .back-to-top:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(249, 115, 22, 0.6);
+  }
+
+  /* ===== LOADING SCREEN ===== */
+  .loading-screen {
+    position: fixed;
+    inset: 0;
+    background: var(--dark-bg);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 2rem;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+  }
+
+  .loading-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .loading-symbol {
+    width: 80px;
+    height: 80px;
+    animation: spin 1.5s linear infinite;
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .loading-text {
+    font-size: 1.2rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--orange);
+    animation: pulse 1.5s ease infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 1024px) {
+    .story-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .timeline::before { left: 2rem; }
+    .timeline-item { width: 100%; left: 0 !important; text-align: left !important; padding-left: 5rem; padding-right: 1rem; }
+    .timeline-dot { left: 14px !important; right: auto !important; }
+  }
+
+  @media (max-width: 768px) {
+    .nav-links {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 70%;
+      height: 100vh;
+      background: rgba(10, 10, 15, 0.98);
+      flex-direction: column;
+      justify-content: center;
+      padding: 2rem;
+      transition: right 0.3s ease;
+      border-left: 1px solid rgba(255, 107, 53, 0.15);
+    }
+
+    .nav-links.active { right: 0; }
+    .hamburger { display: flex; }
+
+    .stats-row { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+
+    .akatsuki-members { grid-template-columns: repeat(2, 1fr); }
+    .modal-stats { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 480px) {
+    section { padding: 4rem 1rem; }
+    .akatsuki-members { grid-template-columns: 1fr; }
+    .characters-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ===== ANIMATIONS ON SCROLL ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div class="loading-screen" id="loadingScreen">
+  <svg class="loading-symbol" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="45" fill="none" stroke="#FF6B35" stroke-width="3" stroke-dasharray="200" stroke-dashoffset="60" />
+    <path d="M50 15 L55 40 L80 50 L55 60 L50 85 L45 60 L20 50 L45 40 Z" fill="none" stroke="#FF6B35" stroke-width="2">
+      <animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="3s" repeatCount="indefinite"/>
+    </path>
+  </svg>
+  <div class="loading-text">Loading...</div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <a href="#" class="nav-logo">
+    <svg viewBox="0 0 40 40" fill="none">
+      <circle cx="20" cy="20" r="18" stroke="#FF6B35" stroke-width="2"/>
+      <path d="M20 8 L22 18 L32 20 L22 22 L20 32 L18 22 L8 20 L18 18 Z" fill="#FF6B35"/>
+    </svg>
+    NARUTO
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#story" onclick="closeMenu()">Story</a></li>
+    <li><a href="#characters" onclick="closeMenu()">Characters</a></li>
+    <li><a href="#jutsu" onclick="closeMenu()">Jutsu</a></li>
+    <li><a href="#akatsuki" onclick="closeMenu()">Akatsuki</a></li>
+    <li><a href="#villages" onclick="closeMenu()">Villages</a></li>
+    <li><a href="#timeline" onclick="closeMenu()">Timeline</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-particles" id="heroParticles"></div>
+  <div class="hero-content">
+    <div class="hero-japanese">ナルト</div>
+    <h1 class="hero-title">NARUTO</h1>
+    <p class="hero-subtitle">The Ninja Way</p>
+    <p class="hero-desc">
+      Follow the journey of Naruto Uzumaki, a young ninja who seeks recognition from his peers and dreams of becoming the Hokage — the leader of his village.
+    </p>
+    <div class="hero-buttons">
+      <a href="#characters" class="btn btn-primary">Explore Characters</a>
+      <a href="#jutsu" class="btn btn-outline">Learn Jutsu</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>Scroll Down</span>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M7 13l5 5 5-5M7 6l5 5 5-5"/>
+    </svg>
+  </div>
+</section>
+
+<!-- Story Section -->
+<section class="story-section" id="story">
+  <div class="section-header reveal">
+    <div class="section-tag">The Legend Begins</div>
+    <h2 class="section-title">The Story</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="story-grid">
+    <div class="story-image reveal">
+      <img src="https://image.qwenlm.ai/public_source/2ae740ae-707d-4dcc-ae13-e79d097035d9/1713d76b6-0d61-4080-a778-c41e24f95619.png" alt="Hidden Leaf Village">
+    </div>
+    <div class="story-text reveal reveal-delay-2">
+      <h3>Believe It! 〜 Dattebayo!</h3>
+      <p>
+        In a world of ninjas, Naruto Uzumaki was born with a terrible secret — the Nine-Tailed Fox demon sealed within him. Shunned by the village of Konoha, he grew up alone, dreaming of the day he would become Hokage and earn the respect of everyone who once rejected him.
+      </p>
+      <p>
+        His journey from outcast to hero spans decades of battles, friendships, losses, and triumphs. Alongside his teammates Sasuke and Sakura, under the guidance of Kakashi, Naruto faces enemies that threaten the entire shinobi world.
+      </p>
+      <div class="stats-row">
+        <div class="stat-item">
+          <div class="stat-number">720</div>
+          <div class="stat-label">Episodes</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">11</div>
+          <div class="stat-label">Movies</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">72</div>
+          <div class="stat-label">Manga Volumes</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Characters Section -->
+<section id="characters">
+  <div class="section-header reveal">
+    <div class="section-tag">Meet the Shinobi</div>
+    <h2 class="section-title">Main Characters</h2>
+    <div class="section-line"></div>
+    <p class="section-desc">The legendary ninja who shaped the fate of the shinobi world through their bonds, battles, and unwavering determination.</p>
+  </div>
+  <div class="characters-grid">
+    <!-- Naruto -->
+    <div class="character-card reveal reveal-delay-1" onclick="openModal('naruto')">
+      <div class="character-img">
+        <img src="https://image.qwenlm.ai/public_source/2ae740ae-707d-4dcc-ae13-e79d097035d9/1a36dd13d-0719-4d48-935b-2b9ba1b615d2.png" alt="Naruto Uzumaki">
+        <span class="character-rank rank-hokage">Hokage</span>
+      </div>
+      <div class="character-info">
+        <h3 class="character-name">Naruto Uzumaki</h3>
+        <div class="character-name-jp">うずまきナルト</div>
+        <p class="character-desc">The hero of the Hidden Leaf, jinchūriki of the Nine-Tails, and the Seventh Hokage who never gave up on his dreams.</p>
+        <div class="character-abilities">
+          <span class="ability-tag">Rasengan</span>
+          <span class="ability-tag">Shadow Clone</span>
+          <span class="ability-tag">Sage Mode</span>
+          <span class="ability-tag">Kurama Mode</span>
+        </div>
+      </div>
+    </div>
+    <!-- Sasuke -->
+    <div class="character-card reveal reveal-delay-2" onclick="openModal('sasuke')">
+      <div class="character-img">
+        <img src="https://image.qwenlm.ai/public_source/2ae740ae-707d-4dcc-ae13-e79d097035d9/1ac54ea13-c37d-40c9-aea4-3fa007957b48.png" alt="Sasuke Uchiha">
+        <span class="character-rank rank-jonin">Jonin</span>
+      </div>
+      <div class="character-info">
+        <h3 class="character-name">Sasuke Uchiha</h3>
+        <div class="character-name-jp">うちはサスケ</div>
+        <p class="character-desc">The last surviving member of the Uchiha clan, wielder of the Sharingan and Rinnegan, and Naruto's eternal rival and friend.</p>
+        <div class="character-abilities">
+          <span class="ability-tag">Chidori</span>
+          <span class="ability-tag">Sharingan</span>
+          <span class="ability-tag">Rinnegan</span>
+          <span class="ability-tag">Susanoo</span>
+        </div>
+      </div>
+    </div>
+    <!-- Sakura -->
+    <div class="character-card reveal reveal-delay-3" onclick="openModal('sakura')">
+      <div class="character-img" style="background: linear-gradient(135deg, #BE185D, #EC4899); display: flex; align-items: center; justify-content: center;">
+        <div style="text-align: center; z-index: 2; position: relative;">
+          <div style="font-size: 5rem;">🌸</div>
+          <div style="font-size: 1.2rem; font-weight: 700; margin-top: 0.5rem;">SAKURA</div>
+        </div>
+        <span class="character-rank rank-jonin">Jonin</span>
+      </div>
+      <div class="character-info">
+        <h3 class="character-name">Sakura Haruno</h3>
+        <div class="character-name-jp">春野サクラ</div>
+        <p class="character-desc">A legendary medical ninja trained by Tsunade, master of superhuman strength and the Byakugō seal. The heart of Team 7.</p>
+        <div class="character-abilities">
+          <span class="ability-tag">Medical Ninjutsu</span>
+          <span class="ability-tag">Chakra Control</span>
+          <span class="ability-tag">Byakugō</span>
+          <span class="ability-tag">Super Strength</span>
+        </div>
+      </div>
+    </div>
+    <!-- Kakashi -->
+    <div class="character-card reveal reveal-delay-4" onclick="openModal('kakashi')">
+      <div class="character-img" style="background: linear-gradient(135deg, #1E3A5F, #4B5563); display: flex; align-items: center; justify-content: center;">
+        <div style="text-align: center; z-index: 2; position: relative;">
+          <div style="font-size: 5rem;">⚡</div>
+          <div style="font-size: 1.2rem; font-weight: 700; margin-top: 0.5rem;">KAKASHI</div>
+        </div>
+        <span class="character-rank rank-hokage">Hokage</span>
+      </div>
+      <div class="character-info">
+        <h3 class="character-name">Kakashi Hatake</h3>
+        <div class="character-name-jp">はたけカカシ</div>
+        <p class="character-desc">The Copy Ninja, former ANBU captain and Sixth Hokage. Known for mastering over 1,000 jutsu and his late arrival excuses.</p>
+        <div class="character-abilities">
+          <span class="ability-tag">Sharingan</span>
+          <span class="ability-tag">Lightning Blade</span>
+          <span class="ability-tag">Kamui</span>
+          <span class="ability-tag">1000+ Jutsu</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Jutsu Section -->
+<section class="jutsu-section" id="jutsu">
+  <div class="section-header reveal">
+    <div class="section-tag">Ninja Techniques</div>
+    <h2 class="section-title">Signature Jutsu</h2>
+    <div class="section-line"></div>
+    <p class="section-desc">Explore the most iconic and powerful ninja techniques from the Naruto universe.</p>
+  </div>
+  <div class="jutsu-tabs reveal">
+    <button class="jutsu-tab active" onclick="filterJutsu('all', this)">All</button>
+    <button class="jutsu-tab" onclick="filterJutsu('ninjutsu', this)">Ninjutsu</button>
+    <button class="jutsu-tab" onclick="filterJutsu('genjutsu', this)">Genjutsu</button>
+    <button class="jutsu-tab" onclick="filterJutsu('taijutsu', this)">Taijutsu</button>
+    <button class="jutsu-tab" onclick="filterJutsu('kinjutsu', this)">Kinjutsu</button>
+  </div>
+  <div class="jutsu-grid" id="jutsuGrid">
+    <!-- Jutsu cards populated by JS -->
+  </div>
+</section>
+
+<!-- Akatsuki Section -->
+<section class="akatsuki-section" id="akatsuki">
+  <div class="section-header reveal">
+    <div class="section-tag" style="color: var(--akatsuki-red);">The Criminal Organization</div>
+    <h2 class="section-title">Akatsuki</h2>
+    <div class="section-line" style="background: linear-gradient(90deg, var(--akatsuki-red), transparent);"></div>
+  </div>
+  <div class="akatsuki-banner reveal">
+    <img src="https://image.qwenlm.ai/public_source/2ae740ae-707d-4dcc-ae13-e79d097035d9/1675ccfc1-90cd-4685-96cf-cdf61a377916.png" alt="Akatsuki">
+    <div class="akatsuki-banner-overlay">
+      <div class="jp-text">暁</div>
+      <h2>Akatsuki</h2>
+      <p>A criminal organization of rogue ninja seeking to capture all nine tailed beasts and remake the world in their image of "peace."</p>
+    </div>
+  </div>
+  <div class="akatsuki-members">
+    <div class="akatsuki-member reveal reveal-delay-1" onclick="openModal('itachi')">
+      <div class="member-avatar">🌀</div>
+      <h4 class="member-name">Itachi Uchiha</h4>
+      <div class="member-codename">Vermilion Bird</div>
+      <p class="member-desc">Genius of the Uchiha clan, master of Tsukuyomi and Amaterasu. A tragic hero hidden in shadows.</p>
+    </div>
+    <div class="akatsuki-member reveal reveal-delay-2" onclick="openModal('pain')">
+      <div class="member-avatar">👁️</div>
+      <h4 class="member-name">Pain (Nagato)</h4>
+      <div class="member-codename">Leader</div>
+      <p class="member-desc">Wielder of the Rinnegan and Six Paths of Pain. Believed suffering was the only path to true peace.</p>
+    </div>
+    <div class="akatsuki-member reveal reveal-delay-3" onclick="openModal('kisame')">
+      <div class="member-avatar">🦈</div>
+      <h4 class="member-name">Kisame Hoshigaki</h4>
+      <div class="member-codename">Tailless Tailed Beast</div>
+      <p class="member-desc">Former Seven Swordsmen of the Mist, wielder of Samehada. Known for his shark-like appearance.</p>
+    </div>
+    <div class="akatsuki-member reveal reveal-delay-4" onclick="openModal('deidara')">
+      <div class="member-avatar">💥</div>
+      <h4 class="member-name">Deidara</h4>
+      <div class="member-codename">Jewel</div>
+      <p class="member-desc">Explosive clay artist who believes art is an explosion. Fiercely proud of his explosive creations.</p>
+    </div>
+    <div class="akatsuki-member reveal reveal-delay-1" onclick="openModal('tobi')">
+      <div class="member-avatar">🎭</div>
+      <h4 class="member-name">Tobi (Obito)</h4>
+      <div class="member-codename">Ring of Jewels</div>
+      <p class="member-desc">The true mastermind behind Akatsuki. A former student of the Fourth Hokage who lost his way.</p>
+    </div>
+    <div class="akatsuki-member reveal reveal-delay-2" onclick="openModal('konan')">
+      <div class="member-avatar">🦋</div>
+      <h4 class="member-name">Konan</h4>
+      <div class="member-codename">White Tiger</div>
+      <p class="member-desc">The only female member of Akatsuki. Master of paper ninjutsu, devoted to Nagato's vision of peace.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Villages Section -->
+<section class="villages-section" id="villages">
+  <div class="section-header reveal">
+    <div class="section-tag">The Five Great Nations</div>
+    <h2 class="section-title">Hidden Villages</h2>
+    <div class="section-line"></div>
+    <p class="section-desc">The five great hidden villages that form the backbone of the shinobi world.</p>
+  </div>
+  <div class="villages-grid">
+    <div class="village-card reveal reveal-delay-1">
+      <div class="village-card-bg village-konoha"></div>
+      <div class="village-card-overlay">
+        <div class="village-symbol">🍃</div>
+        <h3 class="village-name">Hidden Leaf Village</h3>
+        <div class="village-name-jp">木ノ葉隠れの里</div>
+        <p class="village-info">The strongest of all villages, home to the Uzumaki and Uchiha clans. Led by the Hokage.</p>
+      </div>
+    </div>
+    <div class="village-card reveal reveal-delay-2">
+      <div class="village-card-bg village-suna"></div>
+      <div class="village-card-overlay">
+        <div class="village-symbol">🏜️</div>
+        <h3 class="village-name">Hidden Sand Village</h3>
+        <div class="village-name-jp">砂隠れの里</div>
+        <p class="village-info">Located in the Land of Wind, known for puppet masters and jinchūriki. Led by the Kazekage.</p>
+      </div>
+    </div>
+    <div class="village-card reveal reveal-delay-3">
+      <div class="village-card-bg village-kiri"></div>
+      <div class="village-card-overlay">
+        <div class="village-symbol">🌊</div>
+        <h3 class="village-name">Hidden Mist Village</h3>
+        <div class="village-name-jp">霧隠れの里</div>
+        <p class="village-info">The Village of Bloody Mist, home to the Seven Swordsmen and water-style specialists. Led by the Mizukage.</p>
+      </div>
+    </div>
+    <div class="village-card reveal reveal-delay-4">
+      <div class="village-card-bg village-kumo"></div>
+      <div class="village-card-overlay">
+        <div class="village-symbol">⚡</div>
+        <h3 class="village-name">Hidden Cloud Village</h3>
+        <div class="village-name-jp">雲隠れの里</div>
+        <p class="village-info">Known for Lightning Release and the A (Raikage) lineage. A village of fierce warriors. Led by the Raikage.</p>
+      </div>
+    </div>
+    <div class="village-card reveal reveal-delay-1">
+      <div class="village-card-bg village-iwa"></div>
+      <div class="village-card-overlay">
+        <div class="village-symbol">🪨</div>
+        <h3 class="village-name">Hidden Stone Village</h3>
+        <div class="village-name-jp">岩隠れの里</div>
+        <p class="village-info">Renowned for Earth Release and unyielding defense. The village of the Tsuchikage, known for their stubborn nature.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Timeline Section -->
+<section id="timeline">
+  <div class="section-header reveal">
+    <div class="section-tag">Journey Through Time</div>
+    <h2 class="section-title">Story Arcs</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-year">Part I — Beginnings</div>
+        <h3 class="timeline-title">Land of Waves</h3>
+        <p class="timeline-desc">Team 7's first real mission. They face Zabuza and Haku, learning the true meaning of being a shinobi and the bonds that connect them.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-year">Part I — Chunin Exams</div>
+        <h3 class="timeline-title">Chunin Exams & Konoha Crush</h3>
+        <p class="timeline-desc">The Chunin Exams bring ninjas from all villages. Orochimaru's invasion of Konoha tests the village's strength and reveals shocking truths.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-year">Part I — Sasuke Retrieval</div>
+        <h3 class="timeline-title">Sasuke's Departure</h3>
+        <p class="timeline-desc">Sasuke leaves the village seeking power from Orochimaru. Naruto's desperate battle at the Valley of the End changes everything.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-year">Shippuden — Akatsuki</div>
+        <h3 class="timeline-title">Akatsuki Suppression Mission</h3>
+        <p class="timeline-desc">The Akatsuki begin hunting tailed beasts. Naruto trains with Jiraiya and later masters Sage Mode to face the growing threat.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-year">Shippuden — Pain Arc</div>
+        <h3 class="timeline-title">Pain's Assault on Konoha</h3>
+        <p class="timeline-desc">Pain destroys the Hidden Leaf. Naruto achieves Sage Mode and defeats Pain, earning the village's love and becoming a true hero.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-year">Shippuden — Fourth War</div>
+        <h3 class="timeline-title">Fourth Great Ninja War</h3>
+        <p class="timeline-desc">The Allied Shinobi Forces face Madara, Obito, and the Ten-Tails. Naruto and Sasuke fight together to save the world from Infinite Tsukuyomi.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-year">Epilogue</div>
+        <h3 class="timeline-title">The New Era</h3>
+        <p class="timeline-desc">Naruto becomes the Seventh Hokage, fulfilling his childhood dream. The village enjoys an era of peace, and the next generation begins their own journey.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Quote Section -->
+<section class="quote-section">
+  <div class="reveal">
+    <p class="quote-text" id="quoteText">"I'm not gonna run away. I never go back on my word. That's my nindō — my ninja way!"</p>
+    <p class="quote-author" id="quoteAuthor">— Naruto Uzumaki</p>
+    <br>
+    <button class="btn btn-outline" onclick="changeQuote()" style="margin-top: 1rem;">New Quote</button>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>🍥 NARUTO FAN SITE</h3>
+      <p>A fan-made tribute to the legendary anime and manga series created by Masashi Kishimoto. This site celebrates the characters, jutsu, and stories that inspired millions worldwide.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#story">Story</a></li>
+        <li><a href="#characters">Characters</a></li>
+        <li><a href="#jutsu">Jutsu</a></li>
+        <li><a href="#akatsuki">Akatsuki</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>More</h4>
+      <ul>
+        <li><a href="#villages">Villages</a></li>
+        <li><a href="#timeline">Timeline</a></li>
+        <li><a href="#">Manga Guide</a></li>
+        <li><a href="#">Episode List</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Community</h4>
+      <ul>
+        <li><a href="#">Forum</a></li>
+        <li><a href="#">Fan Art</a></li>
+        <li><a href="#">Theories</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Naruto Fan Site. Not affiliated with Shueisha or Pierrot. Fan-made with ❤️</p>
+    <div class="social-links">
+      <a href="#" class="social-link" title="Twitter">𝕏</a>
+      <a href="#" class="social-link" title="Reddit">R</a>
+      <a href="#" class="social-link" title="Discord">D</a>
+      <a href="#" class="social-link" title="YouTube">▶</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h2 id="modalTitle" style="font-size: 1.2rem; color: var(--orange);"></h2>
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+// ===== DATA =====
+const jutsuData = [
+  { name: "Rasengan", jp: "螺旋丸", type: "ninjutsu", icon: "🌀", desc: "A spinning sphere of compressed chakra created by the Fourth Hokage. Naruto's signature technique.", power: 90, speed: 85, range: 40 },
+  { name: "Chidori", jp: "千鳥", type: "ninjutsu", icon: "⚡", desc: "Lightning-based attack that sounds like a thousand birds chirping. Sasuke's deadly technique.", power: 92, speed: 95, range: 35 },
+  { name: "Shadow Clone", jp: "影分身の術", type: "ninjutsu", icon: "👥", desc: "Creates tangible copies of the user. Naruto's most used technique, learned from the Forbidden Scroll.", power: 50, speed: 70, range: 60 },
+  { name: "Amaterasu", jp: "天照", type: "ninjutsu", icon: "🔥", desc: "Black flames that never extinguish until their target is consumed. Used with the Mangekyō Sharingan.", power: 98, speed: 60, range: 80 },
+  { name: "Tsukuyomi", jp: "月読", type: "genjutsu", icon: "🌙", desc: "The ultimate genjutsu that traps the victim in an illusionary world controlled entirely by the caster.", power: 95, speed: 100, range: 30 },
+  { name: "Eight Gates", jp: "八門遁甲", type: "taijutsu", icon: "🔥", desc: "Opens the body's chakra gates to unlock unimaginable power. The Eighth Gate releases the power of death itself.", power: 100, speed: 100, range: 20 },
+  { name: "Edo Tensei", jp: "穢土転生", type: "kinjutsu", icon: "💀", desc: "Forbidden reincarnation jutsu that brings the dead back to life as immortal soldiers. Created by Tobirama Senju.", power: 85, speed: 30, range: 100 },
+  { name: "Sage Art: Oodama Rasengan", jp: "仙法・超大玉螺旋丸", type: "ninjutsu", icon: "💫", desc: "An enlarged Rasengan enhanced with natural energy from Sage Mode. Devastating power.", power: 96, speed: 75, range: 50 },
+  { name: "Gentle Fist", jp: "柔拳", type: "taijutsu", icon: "✋", desc: "Hyūga clan's fighting style that targets the chakra network. Can shut down chakra points with precise strikes.", power: 70, speed: 90, range: 25 },
+  { name: "Izanagi", jp: "イザナギ", type: "kinjutsu", icon: "👁️", desc: "Forbidden Uchiha technique that rewrites reality at the cost of blindness in the affected eye.", power: 100, speed: 50, range: 10 },
+  { name: "Kurama Mode", jp: "九喇嘛モード", type: "ninjutsu", icon: "🦊", desc: "Naruto's ultimate form, harnessing the full power of the Nine-Tailed Fox. Glowing with golden chakra.", power: 100, speed: 98, range: 70 },
+  { name: "Susanoo", jp: "須佐能乎", type: "ninjutsu", icon: "🛡️", desc: "A colossal chakra avatar that fights on behalf of the Sharingan user. The ultimate defense and offense.", power: 97, speed: 65, range: 55 },
+];
+
+const characterData = {
+  naruto: {
+    name: "Naruto Uzumaki",
+    jp: "うずまきナルト",
+    desc: "Born as the jinchūriki of the Nine-Tailed Fox, Naruto grew up as an orphan shunned by the village of Konoha. Despite this, he never gave up on his dream of becoming Hokage. Through sheer determination, he formed bonds with friends and rivals alike, eventually becoming the strongest shinobi of his generation and fulfilling his dream as the Seventh Hokage.",
+    stats: { Village: "Konohagakure", Rank: "Hokage", Chakra: "Massive", Affinity: "Wind Release", Team: "Team 7" }
+  },
+  sasuke: {
+    name: "Sasuke Uchiha",
+    jp: "うちはサスケ",
+    desc: "The last survivor of the Uchiha clan massacre, Sasuke's life was defined by his quest for revenge against his brother Itachi. His journey took him from loyal teammate to rogue ninja and back. Wielding the Sharingan, Mangekyō Sharingan, and eventually the Rinnegan, he stands as one of the most powerful shinobi in history.",
+    stats: { Village: "Konohagakure", Rank: "Rogue Ninja → Shadow Kage", Chakra: "Very High", Affinity: "Lightning/Fire", Team: "Team 7" }
+  },
+  sakura: {
+    name: "Sakura Haruno",
+    jp: "春野サクラ",
+    desc: "Initially the weakest member of Team 7, Sakura trained under Tsunade to become one of the greatest medical ninja in history. Her Byakugō seal grants her immense healing abilities and superhuman strength. She proved that hard work and determination can overcome any obstacle.",
+    stats: { Village: "Konohagakure", Rank: "Jonin", Chakra: "Excellent Control", Affinity: "Earth/Water", Team: "Team 7" }
+  },
+  kakashi: {
+    name: "Kakashi Hatake",
+    jp: "はたけカカシ",
+    desc: "Known as the Copy Ninja for mastering over 1,000 jutsu with his Sharingan eye. A former ANBU captain who became the Sixth Hokage, Kakashi is one of the most respected and skilled shinobi in the world. Despite his laid-back personality, he is a fierce protector of his students.",
+    stats: { Village: "Konohagakure", Rank: "Sixth Hokage", Chakra: "High", Affinity: "All 5 Natures", Team: "Team 7 (Leader)" }
+  },
+  itachi: {
+    name: "Itachi Uchiha",
+    jp: "うちはイタチ",
+    desc: "A prodigy who massacred his entire clan to prevent a coup, sacrificing everything for the village. He lived as a villain in his brother's eyes, bearing the weight of hatred alone. His true loyalty was always to Konoha, and his final act was one of the greatest sacrifices in the series.",
+    stats: { Village: "Konohagakure (Rogue)", Rank: "ANBU Captain", Chakra: "High", Affinity: "Fire/Water", Akatsuki: "Vermilion Bird" }
+  },
+  pain: {
+    name: "Pain (Nagato)",
+    jp: "ペイン（長門）",
+    desc: "An orphan from the Hidden Rain who believed true peace could only come through shared suffering. Wielding the Rinnegan, he controlled six bodies known as the Six Paths of Pain. His philosophy challenged Naruto's own beliefs about the world.",
+    stats: { Village: "Amegakure", Rank: "Leader of Akatsuki", Chakra: "Enormous", Affinity: "All 5 Natures", Rinnegan: "Yes" }
+  },
+  kisame: {
+    name: "Kisame Hoshigaki",
+    jp: "干柿鬼鮫",
+    desc: "A former member of the Seven Swordsmen of the Mist and Itachi's Akatsuki partner. Known as the 'Tailless Tailed Beast' for his enormous chakra reserves. He wielded Samehada, the shark sword that absorbs chakra.",
+    stats: { Village: "Kirigakure", Rank: "S-rank Criminal", Chakra: "Massive", Affinity: "Water Release", Weapon: "Samehada" }
+  },
+  deidara: {
+    name: "Deidara",
+    jp: "デイダラ",
+    desc: "An explosive clay artist from the Hidden Stone Village who joined Akatsuki. He believes that true art is an explosion — a fleeting moment of beauty. His C4 Karura technique can destroy entire villages.",
+    stats: { Village: "Iwagakure", Rank: "S-rank Criminal", Chakra: "High", Affinity: "Earth Release", Art: "Explosion" }
+  },
+  tobi: {
+    name: "Tobi / Obito Uchiha",
+    jp: "トビ／うちはオビト",
+    desc: "Once a kind-hearted boy who dreamed of becoming Hokage, Obito was crushed by loss and manipulated into becoming the mastermind behind Akatsuki. His journey from hero to villain and back is one of the most tragic in the series.",
+    stats: { Village: "Konohagakure (Rogue)", Rank: "S-rank Criminal", Chakra: "Enormous", Affinity: "Fire/Wind", Rinnegan: "Yes" }
+  },
+  konan: {
+    name: "Konan",
+    jp: "小南",
+    desc: "The only female member of Akatsuki and Nagato's closest companion. She could transform her body into paper and create massive paper constructs. Her paper technique could generate 600 billion explosive tags.",
+    stats: { Village: "Amegakure", Rank: "S-rank Criminal", Chakra: "High", Affinity: "Wind/Water", Technique: "Paper Ninjutsu" }
+  }
+};
+
+const quotes = [
+  { text: "I'm not gonna run away. I never go back on my word. That's my nindō — my ninja way!", author: "Naruto Uzumaki" },
+  { text: "Those who break the rules are trash, but those who abandon their comrades are worse than trash.", author: "Kakashi Hatake" },
+  { text: "People's lives don't end when they die. It ends when they lose faith.", author: "Itachi Uchiha" },
+  { text: "The moment people come to know love, they run the risk of carrying hate.", author: "Obito Uchiha" },
+  { text: "While you're alive, you need a reason for your existence. Being unable to find one is the same as being dead.", author: "Naruto Uzumaki" },
+  { text: "When a man learns to love, he must bear the risk of hatred.", author: "Madara Uchiha" },
+  { text: "Knowing what it feels to be in pain, is exactly why we try to be kind to others.", author: "Jiraiya" },
+  { text: "The true measure of a shinobi is not how he lives but how he dies.", author: "Jiraiya" },
+  { text: "If you don't like your destiny, don't accept it. Instead, have the courage to change it the way you want it to be!", author: "Naruto Uzumaki" },
+  { text: "Hatred is born to protect love.", author: "Madara Uchiha" }
+];
+
+// ===== LOADING SCREEN =====
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loadingScreen').classList.add('hidden');
+  }, 1500);
+});
+
+// ===== PARTICLES =====
+function createParticles() {
+  const container = document.getElementById('heroParticles');
+  for (let i = 0; i < 30; i++) {
+    const particle = document.createElement('div');
+    particle.className = 'particle';
+    particle.style.left = Math.random() * 100 + '%';
+    particle.style.animationDelay = Math.random() * 6 + 's';
+    particle.style.animationDuration = (4 + Math.random() * 4) + 's';
+    particle.style.width = (2 + Math.random() * 3) + 'px';
+    particle.style.height = particle.style.width;
+    container.appendChild(particle);
+  }
+}
+createParticles();
+
+// ===== NAVBAR =====
+window.addEventListener('scroll', () => {
+  const navbar = document.getElementById('navbar');
+  const backToTop = document.getElementById('backToTop');
+
+  if (window.scrollY > 50) {
+    navbar.classList.add('scrolled');
+  } else {
+    navbar.classList.remove('scrolled');
+  }
+
+  if (window.scrollY > 500) {
+    backToTop.classList.add('visible');
+  } else {
+    backToTop.classList.remove('visible');
+  }
+});
+
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('active');
+  document.getElementById('hamburger').classList.toggle('active');
+}
+
+function closeMenu() {
+  document.getElementById('navLinks').classList.remove('active');
+  document.getElementById('hamburger').classList.remove('active');
+}
+
+// ===== SCROLL REVEAL =====
+const revealElements = document.querySelectorAll('.reveal, .timeline-item');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+revealElements.forEach(el => revealObserver.observe(el));
+
+// ===== JUTSU =====
+function renderJutsu(filter = 'all') {
+  const grid = document.getElementById('jutsuGrid');
+  const filtered = filter === 'all' ? jutsuData : jutsuData.filter(j => j.type === filter);
+
+  grid.innerHTML = filtered.map(j => `
+    <div class="jutsu-card" data-type="${j.type}">
+      <div class="jutsu-icon">${j.icon}</div>
+      <h3 class="jutsu-name">${j.name}</h3>
+      <div class="jutsu-name-jp">${j.jp}</div>
+      <p class="jutsu-desc">${j.desc}</p>
+      <div class="jutsu-stats">
+        <div class="jutsu-stat">
+          <div class="jutsu-stat-label">Power</div>
+          <div class="jutsu-stat-bar"><div class="jutsu-stat-fill" style="width:${j.power}%"></div></div>
+        </div>
+        <div class="jutsu-stat">
+          <div class="jutsu-stat-label">Speed</div>
+          <div class="jutsu-stat-bar"><div class="jutsu-stat-fill" style="width:${j.speed}%"></div></div>
+        </div>
+        <div class="jutsu-stat">
+          <div class="jutsu-stat-label">Range</div>
+          <div class="jutsu-stat-bar"><div class="jutsu-stat-fill" style="width:${j.range}%"></div></div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterJutsu(type, btn) {
+  document.querySelectorAll('.jutsu-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderJutsu(type);
+}
+
+renderJutsu();
+
+// ===== MODAL =====
+function openModal(key) {
+  const data = characterData[key];
+  if (!data) return;
+
+  document.getElementById('modalTitle').textContent = data.name;
+  document.getElementById('modalBody').innerHTML = `
+    <div class="jp-name">${data.jp}</div>
+    <p>${data.desc}</p>
+    <div class="modal-stats">
+      ${Object.entries(data.stats).map(([label, value]) => `
+        <div class="modal-stat">
+          <div class="modal-stat-label">${label}</div>
+          <div class="modal-stat-value">${value}</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+
+  document.getElementById('modalOverlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modalOverlay')) {
+    closeModalDirect();
+  }
+}
+
+function closeModalDirect() {
+  document.getElementById('modalOverlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeModalDirect();
+});
+
+// ===== QUOTES =====
+let currentQuote = 0;
+function changeQuote() {
+  currentQuote = (currentQuote + 1) % quotes.length;
+  const q = quotes[currentQuote];
+  const textEl = document.getElementById('quoteText');
+  const authorEl = document.getElementById('quoteAuthor');
+
+  textEl.style.opacity = 0;
+  authorEl.style.opacity = 0;
+
+  setTimeout(() => {
+    textEl.textContent = `"${q.text}"`;
+    authorEl.textContent = `— ${q.author}`;
+    textEl.style.opacity = 1;
+    authorEl.style.opacity = 1;
+  }, 300);
+}
+
+document.getElementById('quoteText').style.transition = 'opacity 0.3s ease';
+document.getElementById('quoteAuthor').style.transition = 'opacity 0.3s ease';
+</script>
+</body>
+</html>
+
